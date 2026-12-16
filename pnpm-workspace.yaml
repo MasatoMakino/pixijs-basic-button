@@ -8,5 +8,4 @@ trustPolicyExclude:
 # The build, the demo, and the tests pass without these build scripts.
 allowBuilds:
   edgedriver: false
-  esbuild: false
   geckodriver: false
