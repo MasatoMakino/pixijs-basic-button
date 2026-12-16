@@ -25,6 +25,7 @@
   },
   "author": "MasatoMakino <unagiinu.g@gmail.com>",
   "license": "MIT",
+  "packageManager": "pnpm@12.16.1",
   "devDependencies": {
     "@masatomakino/gulptask-demo-page": "^0.10.0",
     "@vitest/browser-webdriverio": "^4.0.0",
@@ -34,6 +35,8 @@
     "prettier-plugin-organize-imports": "^4.0.0",
     "typedoc": "^0.28.1",
     "typescript": "^5.4.1",
+    "vite": "7.3.1",
+    "vitest": "4.0.18",
     "webdriverio": "^9.0.1"
   },
   "peerDependencies": {
@@ -43,13 +46,13 @@
     "test": "vitest --run",
     "coverage": "vitest --coverage --run",
     "pre-commit": "prettier --write --ignore-unknown",
-    "start:dev": "npm run server & npm run watch:tsc & npm run watch:demo",
-    "build": "npm run buildTS && npm run demo && npm run typedocs",
-    "demo": "npx @masatomakino/gulptask-demo-page  --compileModule es2020",
+    "start:dev": "pnpm run server & pnpm run watch:tsc & pnpm run watch:demo",
+    "build": "pnpm run buildTS && pnpm run demo && pnpm run typedocs",
+    "demo": "gulptask-demo-page --compileModule es2020",
     "buildTS": "tsc",
     "typedocs": "typedoc --out ./docs/api src/index.ts",
     "server": "vite --config vite.config.ts",
-    "watch:demo": "npm run demo -- -W",
+    "watch:demo": "pnpm run demo -W",
     "watch:tsc": "tsc -W --incremental"
   },
   "bugs": {
