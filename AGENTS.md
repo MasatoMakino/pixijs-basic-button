@@ -4,7 +4,9 @@ This file provides guidance to AI coding agents when working with code in this r
 
 ## Commands
 
-All npm commands run inside DevContainer for supply chain security.
+All npm commands run inside DevContainer for supply chain security. Git runs on the host.
+
+Each worktree has its own DevContainer. In a new worktree, run `devcontainer up --workspace-folder .` once before the other commands.
 
 ```bash
 # Build TypeScript
@@ -29,7 +31,7 @@ devcontainer exec --workspace-folder . npm run build
 devcontainer exec --workspace-folder . npx prettier --write "src/**/*.ts"
 
 # Check assigned host port for dev server
-docker port $(docker ps -q --filter name=-npm-runner)
+docker port $(docker ps -q --filter "label=devcontainer.local_folder=$PWD")
 ```
 
 ## Architecture
