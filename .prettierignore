@@ -1,0 +1,6 @@
+.devcontainer/
+.github/
+.claude/
+.vscode/
+CLAUDE.md
+AGENTS.md
