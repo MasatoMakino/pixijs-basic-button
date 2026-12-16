@@ -33,33 +33,3 @@ devcontainer exec --workspace-folder . pnpm exec prettier --write "src/**/*.ts"
 # Check assigned host port for dev server
 docker port $(docker ps -q --filter "label=devcontainer.local_folder=$PWD")
 ```
-
-## Architecture
-
-This is a TypeScript library providing interactive button components for pixi.js v8.
-
-### Button Class Hierarchy
-
-```text
-BasicClickButton<T>          # Base class - stateless click button
-    └── BasicCheckButton<T>  # Toggle button with selection state
-            └── BasicRadioButton<T>  # Mutually exclusive selection
-```
-
-### Core Components
-
-- **ButtonMaterialSet**: Container collection for button visual states (normal, over, down, disable, select variants)
-- **ButtonLabelColorSet**: Color definitions for text labels across button states
-- **SelectionState**: EventEmitter for selection events (`selected`/`unselected`)
-- **BasicRadioButtonManager**: Manages exclusive selection within a radio button group
-
-### Button States
-
-Defined in `BasicButtonState`: `normal`, `normal_over`, `normal_down`, `disable`, `select`, `select_over`, `select_down`
-
-### Key Design Patterns
-
-- Buttons extend pixi.js `Container` and use `eventMode = "static"` for pointer events
-- Materials use visibility toggling (not add/remove) for state changes
-- Generic type `<T>` allows typed `buttonValue` for data binding
-- Selection events propagate through `SelectionState` EventEmitter
