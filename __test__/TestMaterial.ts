@@ -6,10 +6,6 @@ import {
   ButtonMaterialSet,
 } from "../src/index.js";
 
-/**
- * テスト用の共通マテリアルを生成する
- */
-
 export enum TestMaterialColor {
   normal,
   down,

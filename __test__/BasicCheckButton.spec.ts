@@ -8,13 +8,12 @@ describe("BasicCheckButton", () => {
   const button = new BasicCheckButton<string>(mat);
   button.buttonValue = "test check button value";
 
-  test("constructor", () => {
-    expect(button).toBeTruthy();
+  test("starts unfrozen and deselected", () => {
     expect(button.frozen).toBe(false);
     expect(button.selection).toBeFalsy();
   });
 
-  test("change state : enable + deselect", () => {
+  test("a deselected button follows the pointer, and pointerup after pointerdown selects it once", () => {
     button.deselectButton();
     expect(button.getButtonState()).toBe("normal");
 
@@ -26,16 +25,14 @@ describe("BasicCheckButton", () => {
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerdown");
     testMaterialVisible(mat, "normal_down");
 
-    //pointerOut後にupした場合はBasicButtonState.SELECT
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerup");
     testMaterialVisible(mat, "select");
 
-    //pointerUpが多重しても状態は変わらない
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerup");
     testMaterialVisible(mat, "select");
   });
 
-  test("change state : enable + select", () => {
+  test("a selected button follows the pointer, and pointerup after pointerdown deselects it", () => {
     button.selectButton();
     expect(button.getButtonState()).toBe("select");
 
@@ -50,7 +47,7 @@ describe("BasicCheckButton", () => {
     testMaterialVisible(mat, "normal");
   });
 
-  test("change state : disable", () => {
+  test("a disabled button shows the disable material for every pointer event", () => {
     button.deselectButton();
     button.disableButton();
     expect(button.getButtonState()).toBe("disable");
@@ -63,12 +60,11 @@ describe("BasicCheckButton", () => {
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerdown");
     testMaterialVisible(mat, "disable");
 
-    //pointerOut後にupした場合はBasicButtonState.SELECT
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerup");
     testMaterialVisible(mat, "disable");
   });
 
-  test("change state : disable to enable", () => {
+  test("enableButton restores the normal or the select state", () => {
     button.enableButton();
     expect(button.getButtonState()).toBe("normal");
 
@@ -79,7 +75,7 @@ describe("BasicCheckButton", () => {
     button.deselectButton();
   });
 
-  test("change state : deselect to select to deselect", () => {
+  test("selectButton and deselectButton keep the hover state of the pointer", () => {
     button.deselectButton();
     expect(button.getButtonState()).toBe("normal");
 

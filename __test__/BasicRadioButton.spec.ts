@@ -8,12 +8,11 @@ describe("BasicRadioButton", () => {
   const button = new BasicRadioButton<string>(mat);
   button.buttonValue = "test radio button value";
 
-  test("constructor", () => {
-    expect(button).toBeTruthy();
+  test("starts unfrozen and deselected", () => {
     expect(button.frozen).toBe(false);
     expect(button.selection).toBeFalsy();
   });
-  test("select", () => {
+  test("selectButton shows the select material, and a repeated selectButton keeps it", () => {
     resetButton(button);
 
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerover");
@@ -21,25 +20,23 @@ describe("BasicRadioButton", () => {
 
     button.selectButton();
     testMaterialVisible(mat, "select");
-    //多重セレクトは無視する
     button.selectButton();
     testMaterialVisible(mat, "select");
   });
 
-  test("select and over", () => {
+  test("a selected radio button ignores pointerdown", () => {
     resetButton(button);
 
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerover");
     testMaterialVisible(mat, "normal_over");
 
-    //セレクト中はdownできない
     button.selectButton();
 
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerdown");
     testMaterialVisible(mat, "select");
   });
 
-  test("disable", () => {
+  test("selectButton on a disabled button keeps the disable material", () => {
     resetButton(button);
 
     button.disableButton();
