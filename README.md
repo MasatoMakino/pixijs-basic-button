@@ -43,8 +43,6 @@ const button = new BasicClickButton({
 stage.addChild(button);
 ```
 
-[API documents](https://masatomakino.github.io/pixijs-basic-button/api/)
-
 ## License
 
 [MIT licensed](LICENSE).
