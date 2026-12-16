@@ -4,8 +4,6 @@ trustPolicy: no-downgrade
 # package-lock.json resolved them before the migration to pnpm, and the migration keeps every resolved version.
 # Removal condition: no dependency resolves to these versions.
 trustPolicyExclude:
-  - "@wdio/logger@9.18.0"
-  - "@wdio/repl@9.16.2"
   - "undici-types@6.21.0"
 # The build, the demo, and the tests pass without these build scripts.
 allowBuilds:

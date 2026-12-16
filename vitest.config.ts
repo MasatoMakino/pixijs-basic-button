@@ -22,6 +22,9 @@ export default defineConfig({
             ],
             ...(chromeBinary && { binary: chromeBinary }),
           },
+          // WebdriverIO 10 removed `switchFrame` for BiDi sessions, and the provider still calls it.
+          // Removal condition: @vitest/browser-webdriverio switches frames in BiDi sessions.
+          "wdio:enforceWebDriverClassic": true,
           ...(chromedriverBinary && {
             "wdio:chromedriverOptions": { binary: chromedriverBinary },
           }),
