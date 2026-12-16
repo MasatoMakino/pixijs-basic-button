@@ -28,15 +28,15 @@
   "packageManager": "pnpm@12.16.1",
   "devDependencies": {
     "@masatomakino/gulptask-demo-page": "^0.10.0",
-    "@vitest/browser-webdriverio": "^4.0.0",
-    "@vitest/coverage-istanbul": "^4.0.0",
+    "@vitest/browser-webdriverio": "5.0.0",
+    "@vitest/coverage-istanbul": "5.1.2",
     "pixi.js": "^8.2.5",
     "prettier": "^3.0.1",
     "prettier-plugin-organize-imports": "^4.0.0",
     "typedoc": "^0.28.1",
     "typescript": "^5.4.1",
     "vite": "7.3.1",
-    "vitest": "4.0.18",
+    "vitest": "5.1.2",
     "webdriverio": "^9.0.1"
   },
   "peerDependencies": {
