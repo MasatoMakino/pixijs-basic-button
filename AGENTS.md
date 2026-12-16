@@ -4,31 +4,31 @@ This file provides guidance to AI coding agents when working with code in this r
 
 ## Commands
 
-All npm commands run inside DevContainer for supply chain security. Git runs on the host.
+All pnpm commands run inside DevContainer for supply chain security. Git runs on the host.
 
 Each worktree has its own DevContainer. In a new worktree, run `devcontainer up --workspace-folder .` once before the other commands.
 
 ```bash
 # Build TypeScript
-devcontainer exec --workspace-folder . npm run buildTS
+devcontainer exec --workspace-folder . pnpm run buildTS
 
 # Run tests (browser-based via Vitest + WebDriverIO)
-devcontainer exec --workspace-folder . npm run test
+devcontainer exec --workspace-folder . pnpm run test
 
 # Run single test file
-devcontainer exec --workspace-folder . npx vitest --run __test__/BasicClickButton.spec.ts
+devcontainer exec --workspace-folder . pnpm exec vitest --run __test__/BasicClickButton.spec.ts
 
 # Run tests with coverage
-devcontainer exec --workspace-folder . npm run coverage
+devcontainer exec --workspace-folder . pnpm run coverage
 
 # Start development server (watch mode)
-devcontainer exec --workspace-folder . npm run start:dev
+devcontainer exec --workspace-folder . pnpm run start:dev
 
 # Build all (TypeScript + demo + API docs)
-devcontainer exec --workspace-folder . npm run build
+devcontainer exec --workspace-folder . pnpm run build
 
 # Format code
-devcontainer exec --workspace-folder . npx prettier --write "src/**/*.ts"
+devcontainer exec --workspace-folder . pnpm exec prettier --write "src/**/*.ts"
 
 # Check assigned host port for dev server
 docker port $(docker ps -q --filter "label=devcontainer.local_folder=$PWD")

@@ -1,0 +1,15 @@
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+# These versions have weaker trust evidence than an earlier release of the same package.
+# package-lock.json resolved them before the migration to pnpm, and the migration keeps every resolved version.
+# Removal condition: no dependency resolves to these versions.
+trustPolicyExclude:
+  - "@wdio/logger@9.18.0"
+  - "@wdio/repl@9.16.2"
+  - "semver@6.3.1"
+  - "undici-types@6.21.0"
+# The build, the demo, and the tests pass without these build scripts.
+allowBuilds:
+  edgedriver: false
+  esbuild: false
+  geckodriver: false
