@@ -9,11 +9,7 @@ import {
 describe("ButtonMaterialSet", () => {
   const mat = getTestMaterialSet();
 
-  test("constructor", () => {
-    expect(mat).toBeTruthy();
-  });
-
-  test("change state", () => {
+  test("updateVisible shows only the material of the state, and falls back to normal for an unknown state", () => {
     ButtonMaterialSet.updateVisible(mat, "normal");
     testMaterialVisible(mat, "normal");
     ButtonMaterialSet.updateVisible(mat, "normal_over");
@@ -35,7 +31,7 @@ describe("ButtonMaterialSet", () => {
     testMaterialVisible(mat, "normal");
   });
 
-  test("change state : normal only", () => {
+  test("a set with only the normal material keeps it visible in every state", () => {
     const matNormalOnly = getTestMaterialSetNormalOnly();
 
     ButtonMaterialSet.updateVisible(matNormalOnly, "normal");

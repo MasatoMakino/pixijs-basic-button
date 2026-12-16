@@ -12,13 +12,12 @@ describe("BasicRadioButtonManager", () => {
     manager.add(generateRadioButton(val));
   });
 
-  test("constructor", () => {
-    expect(manager).toBeTruthy();
+  test("starts with no selected button", () => {
     expect(manager.selected).toBeUndefined();
     expect(manager.selectedButtonValue).toBeUndefined();
   });
 
-  test("select button", () => {
+  test("selecting a button deselects the other buttons", () => {
     resetManager(manager);
     const buttonIndex = 0;
     manager.selected = manager.buttons[buttonIndex];
@@ -29,13 +28,13 @@ describe("BasicRadioButtonManager", () => {
     });
   });
 
-  test("select button : undefined", () => {
+  test("setting selected to undefined clears the selection", () => {
     resetManager(manager);
     manager.selected = undefined;
     expect(manager.selected).toBeUndefined();
   });
 
-  test("select button : unmanaged button", () => {
+  test("selecting a button outside the manager warns", () => {
     resetManager(manager);
     const btn = generateRadioButton(null);
     manager.selected = btn;
@@ -43,7 +42,7 @@ describe("BasicRadioButtonManager", () => {
     spyWarn.mockClear();
   });
 
-  test("disable all", () => {
+  test("disableAll disables every button", () => {
     resetManager(manager);
     manager.disableAll();
     manager.buttons.forEach((btn) => {
@@ -51,7 +50,7 @@ describe("BasicRadioButtonManager", () => {
     });
   });
 
-  test("enable all", () => {
+  test("enableAll enables every button", () => {
     resetManager(manager);
     manager.enableAll();
     manager.buttons.forEach((btn) => {
@@ -59,7 +58,7 @@ describe("BasicRadioButtonManager", () => {
     });
   });
 
-  test("disable mouse all", () => {
+  test("disableMouseAll stops pointer events on every button", () => {
     resetManager(manager);
     manager.disableMouseAll();
     manager.buttons.forEach((btn) => {
@@ -67,7 +66,7 @@ describe("BasicRadioButtonManager", () => {
     });
   });
 
-  test("enable mouse all", () => {
+  test("enableMouseAll restores pointer events on every button", () => {
     resetManager(manager);
     manager.enableMouseAll();
     manager.buttons.forEach((btn) => {
@@ -75,14 +74,14 @@ describe("BasicRadioButtonManager", () => {
     });
   });
 
-  test("get button with value", () => {
+  test("getButton finds a button by its value", () => {
     resetManager(manager);
     const buttonIndex = 0;
     const btn = manager.getButton(values[buttonIndex]);
     expect(btn).toBe(manager.buttons[buttonIndex]);
   });
 
-  test("get button : undefined", () => {
+  test("getButton returns null for an unknown value", () => {
     resetManager(manager);
     const btn = manager.getButton({ unexpect: true });
     expect(btn).toBeNull();

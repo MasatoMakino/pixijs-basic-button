@@ -10,12 +10,11 @@ describe("BasicClickButton", () => {
   button.initMaterial(mat);
   button.buttonValue = "test button value";
 
-  test("constructor", () => {
-    expect(button).toBeTruthy();
+  test("starts unfrozen", () => {
     expect(button.frozen).toBe(false);
   });
 
-  test("change state : enable", () => {
+  test("an enabled button follows the pointer and returns to normal on pointerup after pointerout", () => {
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerover");
     testMaterialVisible(mat, "normal_over");
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerout");
@@ -23,21 +22,19 @@ describe("BasicClickButton", () => {
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerdown");
     testMaterialVisible(mat, "normal_down");
 
-    //pointerOut後にupした場合はnormal
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerup");
     testMaterialVisible(mat, "normal");
   });
 
-  test("change state : mouse over", () => {
+  test("pointerup while the pointer is over the button shows the over material", () => {
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerover");
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerdown");
-    //pointerOver中にupした場合はover
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerup");
     expect(mat.normal.visible).toBe(false);
     expect(mat.over?.visible).toBe(true);
   });
 
-  test("change state : disable", () => {
+  test("a disabled button shows the disable material for every pointer event until enableButton", () => {
     button.disableButton();
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerover");
     testMaterialVisible(mat, "disable");
@@ -51,7 +48,7 @@ describe("BasicClickButton", () => {
     testMaterialVisible(mat, "normal");
   });
 
-  test("change state : frozen", () => {
+  test("a frozen button ignores pointer events", () => {
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerout");
     button.frozen = true;
 
