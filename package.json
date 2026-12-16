@@ -27,7 +27,7 @@
   "license": "MIT",
   "devDependencies": {
     "@masatomakino/gulptask-demo-page": "^0.10.0",
-    "@vitest/browser-webdriverio": "^4.0.0",
+    "@vitest/browser-webdriverio": "^5.0.0",
     "@vitest/coverage-istanbul": "^4.0.0",
     "pixi.js": "^8.2.5",
     "prettier": "^3.0.1",
