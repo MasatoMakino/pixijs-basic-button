@@ -27,7 +27,7 @@
   "license": "MIT",
   "packageManager": "pnpm@12.16.1",
   "devDependencies": {
-    "@masatomakino/gulptask-demo-page": "^0.10.0",
+    "@masatomakino/demo-showcase": "^0.1.4",
     "@vitest/browser-webdriverio": "5.0.0",
     "@vitest/coverage-istanbul": "5.1.2",
     "pixi.js": "^8.2.5",
@@ -46,13 +46,12 @@
     "test": "vitest --run",
     "coverage": "vitest --coverage --run",
     "pre-commit": "prettier --write --ignore-unknown",
-    "start:dev": "pnpm run server & pnpm run watch:tsc & pnpm run watch:demo",
+    "start:dev": "pnpm run server & pnpm run watch:tsc",
     "build": "pnpm run buildTS && pnpm run demo && pnpm run typedocs",
-    "demo": "gulptask-demo-page --compileModule es2020",
+    "demo": "demo-showcase build --distDir ./docs/demo",
     "buildTS": "tsc",
     "typedocs": "typedoc --out ./docs/api src/index.ts",
-    "server": "vite --config vite.config.ts",
-    "watch:demo": "pnpm run demo -W",
+    "server": "demo-showcase dev --host 0.0.0.0 --port 3000",
     "watch:tsc": "tsc -W --incremental"
   },
   "bugs": {
