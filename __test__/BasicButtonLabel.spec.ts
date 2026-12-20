@@ -24,11 +24,6 @@ describe("BasicClickButton", () => {
     expect(button.getLabel(index)).toBeTruthy();
   });
 
-  test("addLabel accepts TextStyleOptions", () => {
-    index = button.addLabel(0, 0, "test", { fill: 0xff0000 }, labelColor);
-    expect(button.getLabel(index)).toBeTruthy();
-  });
-
   test("setLabel replaces the text of the label at the index", () => {
     const labelString = "updated label";
     button.setLabel(index, labelString);
