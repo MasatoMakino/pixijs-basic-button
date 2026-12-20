@@ -30,8 +30,13 @@ describe("BasicRadioButtonManager", () => {
 
   test("setting selected to undefined clears the selection", () => {
     resetManager(manager);
+    const btn = manager.buttons[0];
+    manager.selected = btn;
+    expect(btn.selection).toBe(true);
+
     manager.selected = undefined;
     expect(manager.selected).toBeUndefined();
+    expect(btn.selection).toBe(false);
   });
 
   test("selecting a button outside the manager warns", () => {

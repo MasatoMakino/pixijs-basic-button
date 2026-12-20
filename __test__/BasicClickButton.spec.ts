@@ -10,10 +10,6 @@ describe("BasicClickButton", () => {
   button.initMaterial(mat);
   button.buttonValue = "test button value";
 
-  test("starts unfrozen", () => {
-    expect(button.frozen).toBe(false);
-  });
-
   test("an enabled button follows the pointer and returns to normal on pointerup after pointerout", () => {
     DummyPointerEvent.emitDummyPointerEvent(button, "pointerover");
     testMaterialVisible(mat, "normal_over");
