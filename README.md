@@ -5,7 +5,7 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
 [![npm version](https://img.shields.io/npm/v/@masatomakino/pixijs-basic-button.svg?style=flat)](https://www.npmjs.com/package/@masatomakino/pixijs-basic-button)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github&style=flat)](https://github.com/MasatoMakino/pixijs-basic-button)
-[![CI](https://github.com/MasatoMakino/pixijs-basic-button/actions/workflows/ci_main.yml/badge.svg)](https://github.com/MasatoMakino/pixijs-basic-button/actions/workflows/ci_main.yml)
+[![CI](https://github.com/MasatoMakino/pixijs-basic-button/actions/workflows/ci_main.yml/badge.svg?branch=main)](https://github.com/MasatoMakino/pixijs-basic-button/actions/workflows/ci_main.yml)
 
 ## Demo
 
